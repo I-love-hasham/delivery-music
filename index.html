@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Delivery music</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1a24;--card:#16263a;--ink:#e8eef3;--soft:#a9b9c6;--acc:#8fc7e3;--acc-ink:#0e1a24;--line:#24384f;--now:#1d3550}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:16px 16px 60px}
+h1{font:700 28px/1.1 Nunito,sans-serif;margin:6px 0 12px}
+.player{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0 12px}
+.screen{aspect-ratio:16/9;width:100%;border-radius:16px;overflow:hidden;background:#000}
+.screen iframe,.screen>div{width:100%;height:100%;border:0;display:block}
+.screen.apple{aspect-ratio:auto;height:180px;background:var(--card)}
+.title{margin:10px 0 2px;font-weight:700;font-size:19px}
+.he{font-family:"Frank Ruhl Libre",serif;color:var(--soft);font-size:18px}
+.meta{color:var(--soft);font-size:14px;min-height:21px}
+.ctrl{display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr;gap:10px;margin-top:10px}
+button{font:inherit;font-weight:700;min-height:60px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#pp{background:var(--acc);color:var(--acc-ink);border:0;font-size:19px}
+#rep[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:16px 0 10px}
+.tabs button{flex:none;min-height:48px;padding:0 16px;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--acc);color:var(--acc-ink);border:0}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li button{width:100%;display:flex;align-items:center;gap:12px;text-align:start;padding:8px 12px;font-weight:600}
+li button.on{background:var(--now);border-color:var(--acc)}
+li button:disabled{opacity:.45;cursor:default}
+.n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--soft);font-size:14px}
+.t{flex:1}.t span{display:block}
+.src{flex:none;font-size:12px;color:var(--soft)}
+.note{color:var(--soft);font-size:14px;margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>Delivery music</h1>
+<div class="player">
+ <div class="screen" id="screen"><div id="yt"></div></div>
+ <div class="title" id="ttl">Tap play to start</div>
+ <div class="he" id="tthe" dir="rtl" lang="he"></div>
+ <div class="meta" id="meta"></div>
+ <div class="ctrl">
+  <button id="prev" aria-label="Previous song">Back</button>
+  <button id="pp">Play</button>
+  <button id="next" aria-label="Next song">Next</button>
+  <button id="rep" aria-pressed="true" aria-label="Repeat this part">Repeat</button>
+ </div>
+</div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<ol id="list"></ol>
+<p class="note">Songs stream over the internet, so keep the phone on Wi-Fi and the screen on: most phones pause a playing video when the screen locks. Songs marked Apple Music play in full only when this browser is signed in to Apple Music; otherwise they play a 30-second preview, then tap Next.</p>
+</main>
+<script>
+{
+const Y='yt',A='am',X='none';
+const am=p=>'https://embed.music.apple.com/us/album/'+p;
+const parts=[
+{name:'1. Settling in',when:'Early labor',songs:[
+['The Light Will Appear','האור יופיע',Y,'nZ9vDL2x4VM'],
+['Pirchas Ha\'ilanos','פריחת האילנות',A,'https://embed.music.apple.com/au/album/%D7%A4%D7%A8%D7%99%D7%97%D7%AA-%D7%94%D7%90%D7%99%D7%9C%D7%A0%D7%95%D7%AA-single/1810246947'],
+['Anticipation','מחכה',Y,'chiiMkeHd70'],
+['A Part of Me','חלק ממני',A,am('a-part-of-me-%D7%97%D7%9C%D7%A7-%D7%9E%D7%9E%D7%A0%D7%99-single/6788208066')],
+['Katonti, Yonatan Razel','קטונתי',Y,'TzTV7CBuJiU'],
+['BiYerushalayim, Ari Goldwag','בירושלים',Y,'AY_2riUV4OU'],
+['Lord of the Sea','שרו של ים',A,am('lord-of-the-sea-%D7%A9%D7%A8%D7%95-%D7%A9%D7%9C-%D7%99%D7%9D/1848341803')],
+['Don\'t Forget Me','אל תשכח אותי',A,am('dont-forget-me-%D7%90%D7%9C-%D7%AA%D7%A9%D7%9B%D7%97-%D7%90%D7%95%D7%AA%D7%99-single/6843530163')]]},
+{name:'2. Slow and deep',when:'Active labor',songs:[
+['In the Shadow of Your Wings','בצל כנפיך',Y,'o5OM7c86eyY'],
+['Yearning','געגועים',A,am('yearning-%D7%92%D7%A2%D7%92%D7%95%D7%A2%D7%99%D7%9D/1848263380')],
+['Alone on the Path','לבד בדרך',A,am('alone-on-the-path-%D7%9C%D7%91%D7%93-%D7%91%D7%93%D7%A8%D7%9A/1838129540')],
+['Al Taazveini Hashem','אל תעזבני השם',Y,'gFSMS1oELfw'],
+['Niggun B\'Lev HaYa\'ar','ניגון בלב היער',X,''],
+['HaRo\'eh HaBoded','הרועה הבודד',Y,'c2cji72reSw'],
+['Kavei El Hashem','קווה אל השם',Y,'PvwUdurVkzo'],
+['Niggun Neshama, Shlomo Carlebach','ניגון נשמה',Y,'RwqFNDxoqzI'],
+['White as Snow','כשלג ילבינו',A,am('white-as-snow-%D7%9B%D7%A9%D7%9C%D7%92-%D7%99%D7%9C%D7%91%D7%99%D7%A0%D7%95-single/6830774262')],
+['Have Mercy On Me','רחם עלי',A,am('have-mercy-on-me-%D7%A8%D7%97%D7%9D-%D7%A2%D7%9C%D7%99-single/6830775152')],
+['Le\'ehov Shalom','לאהוב שלום',Y,'W1ScMx5EZEs'],
+['Shir LaMaalot, Yosef Karduner','שיר למעלות',Y,'mAtlSi8WhKY'],
+['B\'Derech El HaOr','בדרך אל האור',Y,'7cfFIQfH8TU'],
+['Source of Wisdom','מקור חכמה',Y,'ho5E_-lnMjE'],
+['Niggunei Dveikus, a long collection','ניגוני דביקות',Y,'QeY5hzxW-vo']]},
+{name:'3. Strength',when:'Transition and pushing',songs:[
+['Latzeis Min Hameitzar','לצאת מהמיצר',Y,'R1dZPlF1scY'],
+['Amid the Hardships','מתוך הקושי',Y,'dOM2Vxgz09Q'],
+['Ta\'amin V\'Tenatzeiach','תאמין ותנצח',Y,'vBl3NOZVBNQ'],
+['Hoshet Yad','הושט יד',Y,'_0KjIIC7bbk'],
+['Ani Itach','אני איתך',Y,'N8Wn0J4nPeA'],
+['Niggun Yesh Tikva','יש תקווה',X,''],
+['Adir V\'Ayom, the Yanuka playing','אדיר ואיום',Y,'E7DQ-l1qfCU'],
+['Lehaschil Mechadash','להתחיל מחדש',X,''],
+['The Truth Will Rise','שהאמת תתגלה',Y,'298I3r6_2co']]},
+{name:'4. Thanks and joy',when:'After the baby comes',songs:[
+['Harping His Praise','הללוהו בנבל',Y,'TH0eolcP-M0'],
+['A Gift From the Wilderness','ממדבר מתנה',X,''],
+['The Time of Our Redemption','זמן חרותנו',Y,'ex54hX6JS-Q'],
+['Tzva HaShamayim','צבא השמים',Y,'P5n-udqwB08'],
+['The King Will Return','המלך ישוב',A,am('the-king-will-return-%D7%94%D7%9E%D7%9C%D7%9A-%D7%99%D7%A9%D7%95%D7%91-single/6788228862')],
+['Breslov Medley','מחרוזת ניגוני רבי נחמן',A,am('breslov-medley-%D7%9E%D7%97%D7%A8%D7%95%D7%96%D7%AA-%D7%A0%D7%99%D7%92%D7%95%D7%A0%D7%99-%D7%A8%D7%91%D7%99-%D7%A0%D7%97%D7%9E%D7%9F-%D7%9E%D7%91%D7%A8%D7%A1%D7%9C%D7%91-ep/6789081954')]]}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={p:0,i:0};try{st=JSON.parse(localStorage.getItem('dm-pos'))||st}catch(e){}
+let view=st.p,yt=null,ready=false,playing=false,repeat=true,bad=new Set();
+const save=()=>{try{localStorage.setItem('dm-pos',JSON.stringify(st))}catch(e){}};
+const ok=(p,i)=>{const s=parts[p].songs[i];return s[2]!==X&&!bad.has(s[3])};
+function tabs(){$('tabs').innerHTML=parts.map((p,k)=>`<button role="tab" aria-selected="${k===view}" data-k="${k}">${esc(p.name)}</button>`).join('')}
+function list(){$('list').innerHTML=parts[view].songs.map((s,i)=>`<li><button data-i="${i}" class="${view===st.p&&i===st.i?'on':''}" ${ok(view,i)?'':'disabled'}><span class="n">${i+1}</span><span class="t"><span>${esc(s[0])}</span><span class="he" dir="rtl" lang="he">${esc(s[1])}</span></span><span class="src">${s[2]===Y?'':s[2]===A?'Apple Music':'Not found yet'}</span></button></li>`).join('')}
+function show(){const s=parts[st.p].songs[st.i];$('ttl').textContent=s[0];$('tthe').textContent=s[1];$('meta').textContent=parts[st.p].name+' · song '+(st.i+1)+' of '+parts[st.p].songs.length}
+function load(auto){
+ const s=parts[st.p].songs[st.i];save();show();list();
+ const sc=$('screen');
+ if(s[2]===A){if(yt&&ready)yt.stopVideo();sc.className='screen apple';sc.querySelectorAll('iframe.am').forEach(f=>f.remove());$('yt').style.display='none';
+  const f=document.createElement('iframe');f.className='am';f.allow='autoplay *; encrypted-media *';f.src=s[3];sc.appendChild(f);playing=false;$('pp').textContent='Play';return}
+ sc.className='screen';sc.querySelectorAll('iframe.am').forEach(f=>f.remove());$('yt').style.display='';
+ if(!ready)return;
+ if(auto){yt.loadVideoById(s[3]);playing=true;$('pp').textContent='Pause'}else{yt.cueVideoById(s[3])}
+}
+function step(d,auto){
+ const n=parts[st.p].songs.length;let i=st.i;
+ for(let k=0;k<n;k++){i+=d;if(i>=n){if(!repeat)return;i=0}if(i<0)i=n-1;if(ok(st.p,i)){st.i=i;load(auto);return}}
+}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=+b.dataset.k;tabs();list()};
+$('list').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b||b.disabled)return;st={p:view,i:+b.dataset.i};load(true)};
+$('next').onclick=()=>step(1,true);
+$('prev').onclick=()=>step(-1,true);
+$('rep').onclick=()=>{repeat=!repeat;$('rep').setAttribute('aria-pressed',repeat)};
+$('pp').onclick=()=>{const s=parts[st.p].songs[st.i];if(s[2]!==Y||!ready)return;
+ if(playing){yt.pauseVideo()}else{yt.playVideo()}};
+window.onYouTubeIframeAPIReady=()=>{
+ yt=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',playerVars:{playsinline:1,rel:0,modestbranding:1},
+  events:{onReady:()=>{ready=true;load(false)},
+   onStateChange:e=>{if(e.data===1){playing=true;$('pp').textContent='Pause'}else if(e.data===2){playing=false;$('pp').textContent='Play'}else if(e.data===0){playing=false;step(1,true)}},
+   onError:()=>{bad.add(parts[st.p].songs[st.i][3]);step(1,true)}}});
+};
+if(!ok(st.p,st.i))st={p:0,i:0};
+tabs();list();show();
+const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.body.appendChild(tag);
+}
+</script>
+</body>
+</html>
