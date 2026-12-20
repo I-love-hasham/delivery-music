@@ -54,7 +54,7 @@ li button:disabled{opacity:.45;cursor:default}
 </div>
 <div class="tabs" id="tabs" role="tablist"></div>
 <ol id="list"></ol>
-<p class="note">Songs stream over the internet, so keep the phone on Wi-Fi and the screen on: most phones pause a playing video when the screen locks. Songs marked Apple Music play in full only when this browser is signed in to Apple Music; otherwise they play a 30-second preview, then tap Next.</p>
+<p class="note">Songs stream over the internet, so keep the phone on Wi-Fi and the screen on: most phones pause a playing video when the screen locks. Every song plays from YouTube inside this page.</p>
 </main>
 <script>
 {
@@ -63,28 +63,25 @@ const am=p=>'https://embed.music.apple.com/us/album/'+p;
 const parts=[
 {name:'1. Settling in',when:'Early labor',songs:[
 ['The Light Will Appear','האור יופיע',Y,'nZ9vDL2x4VM'],
-['Pirchas Ha\'ilanos','פריחת האילנות',A,'https://embed.music.apple.com/au/album/%D7%A4%D7%A8%D7%99%D7%97%D7%AA-%D7%94%D7%90%D7%99%D7%9C%D7%A0%D7%95%D7%AA-single/1810246947'],
 ['Anticipation','מחכה',Y,'chiiMkeHd70'],
-['A Part of Me','חלק ממני',A,am('a-part-of-me-%D7%97%D7%9C%D7%A7-%D7%9E%D7%9E%D7%A0%D7%99-single/6788208066')],
+['Niggun HaLev, the Yanuka','ניגון הלב',Y,'izRHGcXrBeQ'],
 ['Katonti, Yonatan Razel','קטונתי',Y,'TzTV7CBuJiU'],
 ['BiYerushalayim, Ari Goldwag','בירושלים',Y,'AY_2riUV4OU'],
-['Lord of the Sea','שרו של ים',A,am('lord-of-the-sea-%D7%A9%D7%A8%D7%95-%D7%A9%D7%9C-%D7%99%D7%9D/1848341803')],
-['Don\'t Forget Me','אל תשכח אותי',A,am('dont-forget-me-%D7%90%D7%9C-%D7%AA%D7%A9%D7%9B%D7%97-%D7%90%D7%95%D7%AA%D7%99-single/6843530163')]]},
+['Niggun Hitbonenut, the Yanuka','ניגון התבוננות',Y,'O73X2Z8MuCA']]},
 {name:'2. Slow and deep',when:'Active labor',songs:[
 ['In the Shadow of Your Wings','בצל כנפיך',Y,'o5OM7c86eyY'],
-['Yearning','געגועים',A,am('yearning-%D7%92%D7%A2%D7%92%D7%95%D7%A2%D7%99%D7%9D/1848263380')],
-['Alone on the Path','לבד בדרך',A,am('alone-on-the-path-%D7%9C%D7%91%D7%93-%D7%91%D7%93%D7%A8%D7%9A/1838129540')],
+['Niggun of Hope and Yearning','ניגון תקווה וגעגועים',Y,'GL4SKPUmS9M'],
 ['Al Taazveini Hashem','אל תעזבני השם',Y,'gFSMS1oELfw'],
-['Niggun B\'Lev HaYa\'ar','ניגון בלב היער',X,''],
 ['HaRo\'eh HaBoded','הרועה הבודד',Y,'c2cji72reSw'],
 ['Kavei El Hashem','קווה אל השם',Y,'PvwUdurVkzo'],
 ['Niggun Neshama, Shlomo Carlebach','ניגון נשמה',Y,'RwqFNDxoqzI'],
-['White as Snow','כשלג ילבינו',A,am('white-as-snow-%D7%9B%D7%A9%D7%9C%D7%92-%D7%99%D7%9C%D7%91%D7%99%D7%A0%D7%95-single/6830774262')],
-['Have Mercy On Me','רחם עלי',A,am('have-mercy-on-me-%D7%A8%D7%97%D7%9D-%D7%A2%D7%9C%D7%99-single/6830775152')],
+['The Angels\' Niggun of Reb Levi Yitzchak','ניגון המלאכים',Y,'IxUygsr9AVQ'],
 ['Le\'ehov Shalom','לאהוב שלום',Y,'W1ScMx5EZEs'],
 ['Shir LaMaalot, Yosef Karduner','שיר למעלות',Y,'mAtlSi8WhKY'],
 ['B\'Derech El HaOr','בדרך אל האור',Y,'7cfFIQfH8TU'],
+['Lir\'ot Et HaTov','לראות את הטוב',Y,'BCQe2ojoBNg'],
 ['Source of Wisdom','מקור חכמה',Y,'ho5E_-lnMjE'],
+['Songs of Hope and Yearning, a long collection','שירי תקווה וגעגועים',Y,'vkUoV-uw4lw'],
 ['Niggunei Dveikus, a long collection','ניגוני דביקות',Y,'QeY5hzxW-vo']]},
 {name:'3. Strength',when:'Transition and pushing',songs:[
 ['Latzeis Min Hameitzar','לצאת מהמיצר',Y,'R1dZPlF1scY'],
@@ -92,23 +89,21 @@ const parts=[
 ['Ta\'amin V\'Tenatzeiach','תאמין ותנצח',Y,'vBl3NOZVBNQ'],
 ['Hoshet Yad','הושט יד',Y,'_0KjIIC7bbk'],
 ['Ani Itach','אני איתך',Y,'N8Wn0J4nPeA'],
-['Niggun Yesh Tikva','יש תקווה',X,''],
+['Chazak V\'Ematz','חזק ואמץ',Y,'H2JmRpUbHkk'],
 ['Adir V\'Ayom, the Yanuka playing','אדיר ואיום',Y,'E7DQ-l1qfCU'],
-['Lehaschil Mechadash','להתחיל מחדש',X,''],
 ['The Truth Will Rise','שהאמת תתגלה',Y,'298I3r6_2co']]},
 {name:'4. Thanks and joy',when:'After the baby comes',songs:[
 ['Harping His Praise','הללוהו בנבל',Y,'TH0eolcP-M0'],
-['A Gift From the Wilderness','ממדבר מתנה',X,''],
 ['The Time of Our Redemption','זמן חרותנו',Y,'ex54hX6JS-Q'],
 ['Tzva HaShamayim','צבא השמים',Y,'P5n-udqwB08'],
-['The King Will Return','המלך ישוב',A,am('the-king-will-return-%D7%94%D7%9E%D7%9C%D7%9A-%D7%99%D7%A9%D7%95%D7%91-single/6788228862')],
-['Breslov Medley','מחרוזת ניגוני רבי נחמן',A,am('breslov-medley-%D7%9E%D7%97%D7%A8%D7%95%D7%96%D7%AA-%D7%A0%D7%99%D7%92%D7%95%D7%A0%D7%99-%D7%A8%D7%91%D7%99-%D7%A0%D7%97%D7%9E%D7%9F-%D7%9E%D7%91%D7%A8%D7%A1%D7%9C%D7%91-ep/6789081954')]]}
+['Songs to Cleave to Hashem, a long collection','שירי דביקות',Y,'7O83C4OzTjY'],
+['Niggunei HaYanuka for Salvation, a long collection','ניגוני הינוקא לסגולות וישועות',Y,'ek0gPHbqX3M']]}
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let st={p:0,i:0};try{st=JSON.parse(localStorage.getItem('dm-pos'))||st}catch(e){}
+let st={p:0,i:0};try{st=JSON.parse(localStorage.getItem('dm-pos2'))||st}catch(e){}
 let view=st.p,yt=null,ready=false,playing=false,repeat=true,bad=new Set();
-const save=()=>{try{localStorage.setItem('dm-pos',JSON.stringify(st))}catch(e){}};
+const save=()=>{try{localStorage.setItem('dm-pos2',JSON.stringify(st))}catch(e){}};
 const ok=(p,i)=>{const s=parts[p].songs[i];return s[2]!==X&&!bad.has(s[3])};
 function tabs(){$('tabs').innerHTML=parts.map((p,k)=>`<button role="tab" aria-selected="${k===view}" data-k="${k}">${esc(p.name)}</button>`).join('')}
 function list(){$('list').innerHTML=parts[view].songs.map((s,i)=>`<li><button data-i="${i}" class="${view===st.p&&i===st.i?'on':''}" ${ok(view,i)?'':'disabled'}><span class="n">${i+1}</span><span class="t"><span>${esc(s[0])}</span><span class="he" dir="rtl" lang="he">${esc(s[1])}</span></span><span class="src">${s[2]===Y?'':s[2]===A?'Apple Music':'Not found yet'}</span></button></li>`).join('')}
