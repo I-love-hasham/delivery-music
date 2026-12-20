@@ -2,147 +2,172 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Delivery music</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Delivery Music</title>
+<meta name="theme-color" content="#1d2a3a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Delivery Music">
 <style>
-:root{--bg:#0e1a24;--card:#16263a;--ink:#e8eef3;--soft:#a9b9c6;--acc:#8fc7e3;--acc-ink:#0e1a24;--line:#24384f;--now:#1d3550}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-main{max-width:640px;margin:0 auto;padding:16px 16px 60px}
-h1{font:700 28px/1.1 Nunito,sans-serif;margin:6px 0 12px}
-.player{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0 12px}
-.screen{aspect-ratio:16/9;width:100%;border-radius:16px;overflow:hidden;background:#000}
-.screen iframe,.screen>div{width:100%;height:100%;border:0;display:block}
-.screen.apple{aspect-ratio:auto;height:180px;background:var(--card)}
-.title{margin:10px 0 2px;font-weight:700;font-size:19px}
-.he{font-family:"Frank Ruhl Libre",serif;color:var(--soft);font-size:18px}
-.meta{color:var(--soft);font-size:14px;min-height:21px}
-.ctrl{display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr;gap:10px;margin-top:10px}
-button{font:inherit;font-weight:700;min-height:60px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#pp{background:var(--acc);color:var(--acc-ink);border:0;font-size:19px}
-#rep[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
-.tabs{display:flex;gap:8px;overflow-x:auto;margin:16px 0 10px}
-.tabs button{flex:none;min-height:48px;padding:0 16px;font-size:15px}
-.tabs button[aria-selected=true]{background:var(--acc);color:var(--acc-ink);border:0}
-ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-li button{width:100%;display:flex;align-items:center;gap:12px;text-align:start;padding:8px 12px;font-weight:600}
-li button.on{background:var(--now);border-color:var(--acc)}
-li button:disabled{opacity:.45;cursor:default}
-.n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--soft);font-size:14px}
-.t{flex:1}.t span{display:block}
-.src{flex:none;font-size:12px;color:var(--soft)}
-.note{color:var(--soft);font-size:14px;margin-top:20px}
+:root{--bg:#14202d;--card:#1f2f40;--text:#f3efe7;--muted:#a9b4c0;--accent:#e8c27a;--ok:#8fd19e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.4 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;padding-bottom:210px}
+header{padding:22px 18px 8px}
+h1{margin:0;font-size:24px;font-weight:600}
+.sub{color:var(--muted);font-size:14px;margin-top:4px}
+.bar{display:flex;gap:8px;padding:10px 18px;flex-wrap:wrap}
+button{font:inherit;border:0;border-radius:12px;padding:12px 16px;background:var(--card);color:var(--text)}
+button.main{background:var(--accent);color:#1b1b1b;font-weight:600}
+.tabs{display:flex;gap:6px;padding:6px 18px;overflow-x:auto}
+.tabs button{padding:8px 12px;font-size:15px;white-space:nowrap}
+.tabs button.on{background:var(--accent);color:#1b1b1b}
+.part h2{font-size:15px;color:var(--accent);margin:18px 18px 6px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.song{display:flex;align-items:center;gap:10px;margin:0 12px 6px;padding:12px;border-radius:12px;background:var(--card)}
+.song.now{outline:2px solid var(--accent)}
+.song .t{flex:1}
+.song .s{font-size:13px;color:var(--muted)}
+.song.has .s{color:var(--ok)}
+.song.no{opacity:.55}
+.song button{padding:8px 10px;font-size:14px}
+#player{position:fixed;left:0;right:0;bottom:0;background:#0e1823;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #2b3d50}
+#now{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nowpart{color:var(--muted);font-size:13px}
+audio{width:100%;margin:8px 0}
+.ctl{display:flex;gap:8px;justify-content:space-between}
+.ctl button{flex:1;padding:14px 6px}
+.ctl button.on{background:var(--accent);color:#1b1b1b}
+.note{margin:14px 18px;padding:12px;border-radius:12px;background:#24364a;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
-<main>
-<h1>Delivery music</h1>
-<div class="player">
- <div class="screen" id="screen"><div id="yt"></div></div>
- <div class="title" id="ttl">Tap play to start</div>
- <div class="he" id="tthe" dir="rtl" lang="he"></div>
- <div class="meta" id="meta"></div>
- <div class="ctrl">
-  <button id="prev" aria-label="Previous song">Back</button>
-  <button id="pp">Play</button>
-  <button id="next" aria-label="Next song">Next</button>
-  <button id="rep" aria-pressed="true" aria-label="Repeat this part">Repeat</button>
- </div>
+<header>
+  <h1>Delivery Music</h1>
+  <div class="sub" id="count">Loading…</div>
+</header>
+<div class="bar">
+  <button class="main" id="addBtn">Add music files</button>
+  <button id="clearBtn">Remove all files</button>
 </div>
-<div class="tabs" id="tabs" role="tablist"></div>
-<ol id="list"></ol>
-<p class="note">Songs stream over the internet, so keep the phone on Wi-Fi and the screen on: most phones pause a playing video when the screen locks. Songs marked Apple Music play in full only when this browser is signed in to Apple Music; otherwise they play a 30-second preview, then tap Next.</p>
-</main>
+<input type="file" id="pick" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg" multiple hidden>
+<input type="file" id="pickOne" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg" hidden>
+<div class="note" id="help">Add the song files once, while you have them on this phone. After that everything plays here with no internet, and keeps playing with the screen locked. Files are matched to the playlist by their names; tap “Pick file” on any song to set it by hand.</div>
+<div class="tabs" id="tabs"></div>
+<div id="list"></div>
+<div id="player">
+  <div id="now">Nothing playing</div>
+  <div id="nowpart"></div>
+  <audio id="audio" controls preload="auto"></audio>
+  <div class="ctl">
+    <button id="prev">Back</button>
+    <button id="play">Play</button>
+    <button id="next">Next</button>
+    <button id="rep">Repeat</button>
+  </div>
+</div>
 <script>
-{
-const Y='yt',A='am',X='none';
-const am=p=>'https://embed.music.apple.com/us/album/'+p;
-const parts=[
-{name:'1. Settling in',when:'Early labor',songs:[
-['The Light Will Appear','האור יופיע',Y,'nZ9vDL2x4VM'],
-['Pirchas Ha\'ilanos','פריחת האילנות',A,'https://embed.music.apple.com/au/album/%D7%A4%D7%A8%D7%99%D7%97%D7%AA-%D7%94%D7%90%D7%99%D7%9C%D7%A0%D7%95%D7%AA-single/1810246947'],
-['Anticipation','מחכה',Y,'chiiMkeHd70'],
-['A Part of Me','חלק ממני',A,am('a-part-of-me-%D7%97%D7%9C%D7%A7-%D7%9E%D7%9E%D7%A0%D7%99-single/6788208066')],
-['Katonti, Yonatan Razel','קטונתי',Y,'TzTV7CBuJiU'],
-['BiYerushalayim, Ari Goldwag','בירושלים',Y,'AY_2riUV4OU'],
-['Lord of the Sea','שרו של ים',A,am('lord-of-the-sea-%D7%A9%D7%A8%D7%95-%D7%A9%D7%9C-%D7%99%D7%9D/1848341803')],
-['Don\'t Forget Me','אל תשכח אותי',A,am('dont-forget-me-%D7%90%D7%9C-%D7%AA%D7%A9%D7%9B%D7%97-%D7%90%D7%95%D7%AA%D7%99-single/6843530163')]]},
-{name:'2. Slow and deep',when:'Active labor',songs:[
-['In the Shadow of Your Wings','בצל כנפיך',Y,'o5OM7c86eyY'],
-['Yearning','געגועים',A,am('yearning-%D7%92%D7%A2%D7%92%D7%95%D7%A2%D7%99%D7%9D/1848263380')],
-['Alone on the Path','לבד בדרך',A,am('alone-on-the-path-%D7%9C%D7%91%D7%93-%D7%91%D7%93%D7%A8%D7%9A/1838129540')],
-['Al Taazveini Hashem','אל תעזבני השם',Y,'gFSMS1oELfw'],
-['Niggun B\'Lev HaYa\'ar','ניגון בלב היער',X,''],
-['HaRo\'eh HaBoded','הרועה הבודד',Y,'c2cji72reSw'],
-['Kavei El Hashem','קווה אל השם',Y,'PvwUdurVkzo'],
-['Niggun Neshama, Shlomo Carlebach','ניגון נשמה',Y,'RwqFNDxoqzI'],
-['White as Snow','כשלג ילבינו',A,am('white-as-snow-%D7%9B%D7%A9%D7%9C%D7%92-%D7%99%D7%9C%D7%91%D7%99%D7%A0%D7%95-single/6830774262')],
-['Have Mercy On Me','רחם עלי',A,am('have-mercy-on-me-%D7%A8%D7%97%D7%9D-%D7%A2%D7%9C%D7%99-single/6830775152')],
-['Le\'ehov Shalom','לאהוב שלום',Y,'W1ScMx5EZEs'],
-['Shir LaMaalot, Yosef Karduner','שיר למעלות',Y,'mAtlSi8WhKY'],
-['B\'Derech El HaOr','בדרך אל האור',Y,'7cfFIQfH8TU'],
-['Source of Wisdom','מקור חכמה',Y,'ho5E_-lnMjE'],
-['Niggunei Dveikus, a long collection','ניגוני דביקות',Y,'QeY5hzxW-vo']]},
-{name:'3. Strength',when:'Transition and pushing',songs:[
-['Latzeis Min Hameitzar','לצאת מהמיצר',Y,'R1dZPlF1scY'],
-['Amid the Hardships','מתוך הקושי',Y,'dOM2Vxgz09Q'],
-['Ta\'amin V\'Tenatzeiach','תאמין ותנצח',Y,'vBl3NOZVBNQ'],
-['Hoshet Yad','הושט יד',Y,'_0KjIIC7bbk'],
-['Ani Itach','אני איתך',Y,'N8Wn0J4nPeA'],
-['Niggun Yesh Tikva','יש תקווה',X,''],
-['Adir V\'Ayom, the Yanuka playing','אדיר ואיום',Y,'E7DQ-l1qfCU'],
-['Lehaschil Mechadash','להתחיל מחדש',X,''],
-['The Truth Will Rise','שהאמת תתגלה',Y,'298I3r6_2co']]},
-{name:'4. Thanks and joy',when:'After the baby comes',songs:[
-['Harping His Praise','הללוהו בנבל',Y,'TH0eolcP-M0'],
-['A Gift From the Wilderness','ממדבר מתנה',X,''],
-['The Time of Our Redemption','זמן חרותנו',Y,'ex54hX6JS-Q'],
-['Tzva HaShamayim','צבא השמים',Y,'P5n-udqwB08'],
-['The King Will Return','המלך ישוב',A,am('the-king-will-return-%D7%94%D7%9E%D7%9C%D7%9A-%D7%99%D7%A9%D7%95%D7%91-single/6788228862')],
-['Breslov Medley','מחרוזת ניגוני רבי נחמן',A,am('breslov-medley-%D7%9E%D7%97%D7%A8%D7%95%D7%96%D7%AA-%D7%A0%D7%99%D7%92%D7%95%D7%A0%D7%99-%D7%A8%D7%91%D7%99-%D7%A0%D7%97%D7%9E%D7%9F-%D7%9E%D7%91%D7%A8%D7%A1%D7%9C%D7%91-ep/6789081954')]]}
+const PARTS=[
+ {name:"Part 1: Settling in",songs:["Light Will Appear","Pirchas Ha'ilanos","Anticipation","A Part of Me","Katonti","BiYerushalayim","Lord of the Sea","Don't Forget Me"]},
+ {name:"Part 2: Long middle",songs:["Shadow of Your Wings","Yearning","Alone on the Path","Al Taazveini Hashem","Niggun B'Lev HaYa'ar","HaRo'eh HaBoded","Kavei El Hashem","Niggun Neshama","White as Snow","Have Mercy On Me","Le'ehov Shalom","Shir LaMaalot","B'Derech El HaOr","Source of Wisdom","Niggunei Dveikus"]},
+ {name:"Part 3: Hardest stretch",songs:["Latzeis Min Hameitzar","Amid the Hardships","Ta'amin V'Tenatzeiach","Hoshet Yad","Ani Itach","Yesh Tikva","Adir V'Ayom","Lehaschil Mechadash","Truth Will Rise"]},
+ {name:"Part 4: Welcome",songs:["Harping His Praise","Gift From the Wilderness","Time of Our Redemption","Tzva HaShamayim","King Will Return","Breslov Medley"]}
 ];
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let st={p:0,i:0};try{st=JSON.parse(localStorage.getItem('dm-pos'))||st}catch(e){}
-let view=st.p,yt=null,ready=false,playing=false,repeat=true,bad=new Set();
-const save=()=>{try{localStorage.setItem('dm-pos',JSON.stringify(st))}catch(e){}};
-const ok=(p,i)=>{const s=parts[p].songs[i];return s[2]!==X&&!bad.has(s[3])};
-function tabs(){$('tabs').innerHTML=parts.map((p,k)=>`<button role="tab" aria-selected="${k===view}" data-k="${k}">${esc(p.name)}</button>`).join('')}
-function list(){$('list').innerHTML=parts[view].songs.map((s,i)=>`<li><button data-i="${i}" class="${view===st.p&&i===st.i?'on':''}" ${ok(view,i)?'':'disabled'}><span class="n">${i+1}</span><span class="t"><span>${esc(s[0])}</span><span class="he" dir="rtl" lang="he">${esc(s[1])}</span></span><span class="src">${s[2]===Y?'':s[2]===A?'Apple Music':'Not found yet'}</span></button></li>`).join('')}
-function show(){const s=parts[st.p].songs[st.i];$('ttl').textContent=s[0];$('tthe').textContent=s[1];$('meta').textContent=parts[st.p].name+' · song '+(st.i+1)+' of '+parts[st.p].songs.length}
-function load(auto){
- const s=parts[st.p].songs[st.i];save();show();list();
- const sc=$('screen');
- if(s[2]===A){if(yt&&ready)yt.stopVideo();sc.className='screen apple';sc.querySelectorAll('iframe.am').forEach(f=>f.remove());$('yt').style.display='none';
-  const f=document.createElement('iframe');f.className='am';f.allow='autoplay *; encrypted-media *';f.src=s[3];sc.appendChild(f);playing=false;$('pp').textContent='Play';return}
- sc.className='screen';sc.querySelectorAll('iframe.am').forEach(f=>f.remove());$('yt').style.display='';
- if(!ready)return;
- if(auto){yt.loadVideoById(s[3]);playing=true;$('pp').textContent='Pause'}else{yt.cueVideoById(s[3])}
+const EXTRA="More songs you added";
+const norm=s=>s.toLowerCase().replace(/\.[a-z0-9]{2,5}$/,"").replace(/[^a-z0-9]/g,"");
+// ---------- storage ----------
+let db;
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open("delivery-music",1);r.onupgradeneeded=()=>{r.result.createObjectStore("files",{keyPath:"id"});r.result.createObjectStore("map")};r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)})}
+const tx=(s,m="readonly")=>db.transaction(s,m).objectStore(s);
+const req=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+let files=[];   // {id,name,blob}
+let map={};     // songKey -> fileId
+async function load(){files=await req(tx("files").getAll());const m=await req(tx("map").get("map"));map=m||{}}
+async function saveMap(){await req(tx("map","readwrite").put(map,"map"))}
+async function addFiles(list){
+  for(const f of list){const id=Date.now()+"-"+Math.random().toString(36).slice(2);const rec={id,name:f.name,blob:f};await req(tx("files","readwrite").put(rec));files.push(rec)}
+  autoMatch();await saveMap();
 }
-function step(d,auto){
- const n=parts[st.p].songs.length;let i=st.i;
- for(let k=0;k<n;k++){i+=d;if(i>=n){if(!repeat)return;i=0}if(i<0)i=n-1;if(ok(st.p,i)){st.i=i;load(auto);return}}
+function autoMatch(){
+  const used=new Set(Object.values(map));
+  PARTS.forEach((p,pi)=>p.songs.forEach((t,si)=>{
+    const k=pi+":"+si; if(map[k]&&files.some(f=>f.id===map[k]))return;
+    const nt=norm(t);
+    const f=files.find(f=>!used.has(f.id)&&(norm(f.name).includes(nt)||(nt.length>5&&nt.includes(norm(f.name)))));
+    if(f){map[k]=f.id;used.add(f.id)}
+  }));
 }
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=+b.dataset.k;tabs();list()};
-$('list').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b||b.disabled)return;st={p:view,i:+b.dataset.i};load(true)};
-$('next').onclick=()=>step(1,true);
-$('prev').onclick=()=>step(-1,true);
-$('rep').onclick=()=>{repeat=!repeat;$('rep').setAttribute('aria-pressed',repeat)};
-$('pp').onclick=()=>{const s=parts[st.p].songs[st.i];if(s[2]!==Y||!ready)return;
- if(playing){yt.pauseVideo()}else{yt.playVideo()}};
-window.onYouTubeIframeAPIReady=()=>{
- yt=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',playerVars:{playsinline:1,rel:0,modestbranding:1},
-  events:{onReady:()=>{ready=true;load(false)},
-   onStateChange:e=>{if(e.data===1){playing=true;$('pp').textContent='Pause'}else if(e.data===2){playing=false;$('pp').textContent='Play'}else if(e.data===0){playing=false;step(1,true)}},
-   onError:()=>{bad.add(parts[st.p].songs[st.i][3]);step(1,true)}}});
-};
-if(!ok(st.p,st.i))st={p:0,i:0};
-tabs();list();show();
-const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.body.appendChild(tag);
+// ---------- queue ----------
+function queue(){
+  const q=[];const used=new Set();
+  PARTS.forEach((p,pi)=>p.songs.forEach((t,si)=>{const id=map[pi+":"+si];const f=files.find(x=>x.id===id);if(f){used.add(f.id)}q.push({part:pi,title:t,key:pi+":"+si,file:f})}));
+  files.filter(f=>!used.has(f.id)).forEach(f=>q.push({part:4,title:f.name.replace(/\.[^.]+$/,""),key:"x:"+f.id,file:f}));
+  return q;
 }
+let Q=[],cur=-1,repeat=false,url=null,filter=-1;
+const audio=document.getElementById("audio");
+function playIdx(i,auto){
+  const n=Q.length;if(!n)return;
+  for(let k=0;k<n;k++){const j=((i+k)%n+n)%n;if(Q[j].file){start(j);return}if(!auto)break;}
+}
+function start(j){
+  cur=j;const it=Q[j];if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(it.file.blob);
+  audio.src=url;audio.play().catch(()=>{});
+  localStorage.setItem("dmo-pos",it.key);
+  document.getElementById("now").textContent=it.title;
+  document.getElementById("nowpart").textContent=it.part<4?PARTS[it.part].name:EXTRA;
+  if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:it.title,artist:it.part<4?PARTS[it.part].name:"Delivery Music",album:"Delivery Music"})}
+  render();
+}
+function step(d){
+  if(cur<0){playIdx(0,true);return}
+  const n=Q.length;
+  for(let k=1;k<=n;k++){const j=cur+d*k;if(j>=n||j<0){if(!repeat)return;}const jj=((j%n)+n)%n;if(Q[jj].file){start(jj);return}}
+}
+audio.addEventListener("ended",()=>step(1));
+audio.addEventListener("error",()=>{if(cur>=0)setTimeout(()=>step(1),800)});
+audio.addEventListener("play",()=>document.getElementById("play").textContent="Pause");
+audio.addEventListener("pause",()=>document.getElementById("play").textContent="Play");
+if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("nexttrack",()=>step(1));navigator.mediaSession.setActionHandler("previoustrack",()=>step(-1))}
+document.getElementById("next").onclick=()=>step(1);
+document.getElementById("prev").onclick=()=>{if(audio.currentTime>5){audio.currentTime=0}else step(-1)};
+document.getElementById("play").onclick=()=>{if(cur<0){const k=localStorage.getItem("dmo-pos");const j=Q.findIndex(x=>x.key===k);playIdx(j>=0?j:0,true)}else if(audio.paused)audio.play();else audio.pause()};
+document.getElementById("rep").onclick=e=>{repeat=!repeat;e.target.classList.toggle("on",repeat)};
+// ---------- UI ----------
+let pickFor=null;
+document.getElementById("addBtn").onclick=()=>document.getElementById("pick").click();
+document.getElementById("pick").onchange=async e=>{await addFiles([...e.target.files]);e.target.value="";refresh()};
+document.getElementById("pickOne").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||!pickFor)return;const id=Date.now()+"-"+Math.random().toString(36).slice(2);const rec={id,name:f.name,blob:f};await req(tx("files","readwrite").put(rec));files.push(rec);map[pickFor]=id;await saveMap();pickFor=null;refresh()};
+document.getElementById("clearBtn").onclick=async()=>{if(!confirm("Remove all music files from this app?"))return;audio.pause();await req(tx("files","readwrite").clear());map={};await saveMap();files=[];cur=-1;refresh()};
+function refresh(){const k=cur>=0?Q[cur].key:null;Q=queue();cur=k?Q.findIndex(x=>x.key===k):-1;render()}
+function render(){
+  const have=Q.filter(x=>x.part<4&&x.file).length,total=PARTS.reduce((a,p)=>a+p.songs.length,0);
+  document.getElementById("count").textContent=`${have} of ${total} playlist songs added`+(Q.some(x=>x.part===4)?` · ${Q.filter(x=>x.part===4).length} more`:"");
+  document.getElementById("help").style.display=have?"none":"block";
+  const tabs=document.getElementById("tabs");tabs.innerHTML="";
+  [["All",-1],...PARTS.map((p,i)=>["Part "+(i+1),i])].forEach(([l,i])=>{const b=document.createElement("button");b.textContent=l;if(i===filter)b.className="on";b.onclick=()=>{filter=i;render()};tabs.appendChild(b)});
+  const list=document.getElementById("list");list.innerHTML="";
+  const groups=[...PARTS.map(p=>p.name),EXTRA];
+  groups.forEach((g,gi)=>{
+    if(filter>=0&&gi!==filter)return;
+    const items=Q.map((x,i)=>[x,i]).filter(([x])=>x.part===gi);if(!items.length)return;
+    const sec=document.createElement("div");sec.className="part";sec.innerHTML=`<h2>${g}</h2>`;
+    if(gi<4){const b=document.createElement("button");b.textContent="Play "+g.split(":")[0];b.style.margin="0 12px 8px";b.onclick=()=>playIdx(items[0][1],true);sec.appendChild(b)}
+    items.forEach(([x,i])=>{
+      const d=document.createElement("div");d.className="song "+(x.file?"has":"no")+(i===cur?" now":"");
+      const t=document.createElement("div");t.className="t";t.innerHTML=`<div></div><div class="s"></div>`;
+      t.firstChild.textContent=x.title;t.lastChild.textContent=x.file?(gi<4?"Ready: "+x.file.name:"Ready"):"No file yet";
+      d.appendChild(t);
+      if(gi<4){const p=document.createElement("button");p.textContent=x.file?"Change":"Pick file";p.onclick=ev=>{ev.stopPropagation();pickFor=x.key;document.getElementById("pickOne").click()};d.appendChild(p)}
+      if(x.file)d.onclick=()=>start(i);
+      sec.appendChild(d)});
+    list.appendChild(sec)});
+}
+(async()=>{
+  try{await openDB();await load();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){document.getElementById("count").textContent="This browser can't save files. Try Safari or Chrome.";}
+  Q=queue();render();
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+})();
 </script>
 </body>
 </html>
