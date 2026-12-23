@@ -2,181 +2,186 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#f6ece1">
 <title>Delivery music</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0e1a24;--card:#16263a;--ink:#e8eef3;--soft:#a9b9c6;--acc:#8fc7e3;--acc-ink:#0e1a24;--line:#24384f;--now:#1d3550}
+:root{
+ --bg:#f6ece1;--bg2:#efdccb;--card:#fffaf4;--card2:#fbf1e7;--ink:#3e2f27;--soft:#8b7465;--line:#ead9c8;
+ --acc:#c9775a;--acc2:#e5a483;--acc-ink:#fffaf4;--sage:#8ea489;--now:#f6e2d3;--shadow:0 10px 30px -12px rgba(120,72,40,.28)}
+[data-theme=night]{
+ --bg:#211915;--bg2:#2c211b;--card:#2f241e;--card2:#382a23;--ink:#f4e7dc;--soft:#c2a998;--line:#45352c;
+ --acc:#e39c78;--acc2:#c9775a;--acc-ink:#2a1e18;--sage:#9fb59a;--now:#41302663;--shadow:0 10px 30px -12px rgba(0,0,0,.6)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-main{max-width:640px;margin:0 auto;padding:16px 16px 60px}
-h1{font:700 28px/1.1 Nunito,sans-serif;margin:6px 0 12px}
-.player{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0 12px}
-.screen{aspect-ratio:16/9;width:100%;border-radius:16px;overflow:hidden;background:#000}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;
+ background:radial-gradient(120% 60% at 50% -10%,var(--bg2),transparent 70%),var(--bg);min-height:100vh;transition:background .4s,color .4s}
+main{max-width:620px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 2px 16px}
+h1{font:600 30px/1.1 Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+.sub{color:var(--soft);font-size:15px;margin-top:4px}
+.theme{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow)}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.np{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:14px;box-shadow:var(--shadow);position:sticky;top:8px;z-index:3}
+.screen{aspect-ratio:16/9;width:100%;border-radius:20px;overflow:hidden;background:#1c1411;position:relative}
 .screen iframe,.screen>div{width:100%;height:100%;border:0;display:block}
-.screen.apple{aspect-ratio:auto;height:180px;background:var(--card)}
-.title{margin:10px 0 2px;font-weight:700;font-size:19px}
-.he{font-family:"Frank Ruhl Libre",serif;color:var(--soft);font-size:18px}
-.meta{color:var(--soft);font-size:14px;min-height:21px}
-.ctrl{display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr;gap:10px;margin-top:10px}
-button{font:inherit;font-weight:700;min-height:60px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#pp{background:var(--acc);color:var(--acc-ink);border:0;font-size:19px}
-#rep[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
-.tabs{display:flex;gap:8px;overflow-x:auto;margin:16px 0 10px}
-.tabs button{flex:none;min-height:48px;padding:0 16px;font-size:15px}
-.tabs button[aria-selected=true]{background:var(--acc);color:var(--acc-ink);border:0}
+.np.mini .screen{display:none}
+.info{display:flex;align-items:center;gap:12px;margin:12px 4px 0}
+.info .txt{flex:1}
+.title{font:600 20px/1.25 Fraunces,Georgia,serif}
+.he{font-family:"Frank Ruhl Libre",serif;color:var(--soft);font-size:17px}
+.chip{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:var(--acc);background:var(--now);border-radius:999px;padding:2px 10px}
+.hide{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--card2);color:var(--soft);display:grid;place-items:center;cursor:pointer}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px 0 4px}
+.ctrl button{border:0;cursor:pointer;display:grid;place-items:center;color:var(--ink);background:var(--card2);width:56px;height:56px;border-radius:50%}
+.ctrl #pp{width:76px;height:76px;background:linear-gradient(145deg,var(--acc2),var(--acc));color:var(--acc-ink);box-shadow:0 8px 20px -8px var(--acc)}
+.ctrl #pp svg{width:32px;height:32px;fill:currentColor;stroke:none}
+.ctrl #rep{width:44px;height:44px;color:var(--soft);background:transparent;border:1px solid var(--line)}
+.ctrl #rep[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
+.ctrl #shuf{width:44px;height:44px;color:var(--soft);background:transparent;border:1px solid var(--line)}
+.ctrl #shuf[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.awake{text-align:center;font-size:13px;color:var(--soft);min-height:18px}
+h2{font:600 19px/1.2 Fraunces,Georgia,serif;margin:26px 4px 12px}
+.parts{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.parts::-webkit-scrollbar{display:none}
+.part{flex:none;width:150px;scroll-snap-align:start;text-align:start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:22px;padding:14px;cursor:pointer;font:inherit;box-shadow:var(--shadow)}
+.part .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--now);color:var(--acc);margin-bottom:10px}
+.part b{display:block;font:600 16px/1.2 Fraunces,Georgia,serif}
+.part small{display:block;color:var(--soft);font-size:13px;line-height:1.3;margin-top:4px}
+.part .cnt{display:block;color:var(--sage);font-weight:700;font-size:12px;margin-top:8px}
+.part[aria-selected=true]{background:linear-gradient(160deg,var(--acc2),var(--acc));color:var(--acc-ink);border-color:transparent}
+.part[aria-selected=true] .ic{background:rgba(255,255,255,.22);color:var(--acc-ink)}
+.part[aria-selected=true] small,.part[aria-selected=true] .cnt{color:var(--acc-ink);opacity:.9}
+.lhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 4px 10px}
+.lhead h3{margin:0;font:600 22px/1.2 Fraunces,Georgia,serif}
+.lhead p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.playall{flex:none;border:0;border-radius:999px;padding:12px 18px;font:800 15px Nunito,sans-serif;background:var(--ink);color:var(--bg);cursor:pointer}
 ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-li button{width:100%;display:flex;align-items:center;gap:12px;text-align:start;padding:8px 12px;font-weight:600}
+li button{width:100%;display:flex;align-items:center;gap:12px;text-align:start;padding:10px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
 li button.on{background:var(--now);border-color:var(--acc)}
-li button:disabled{opacity:.45;cursor:default}
-.n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--soft);font-size:14px}
+li button.bad{opacity:.45}
+.n{flex:none;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:var(--card2);color:var(--soft);font-size:14px;font-weight:700}
+li button.on .n{background:var(--acc);color:var(--acc-ink)}
 .t{flex:1}.t span{display:block}
-.src{flex:none;font-size:12px;color:var(--soft)}
-.note{color:var(--soft);font-size:14px;margin-top:20px}
+.t .e{font-weight:700;font-size:16px;line-height:1.3}
+.t .he{font-size:15px}
+.eq{display:none;gap:2px;align-items:flex-end;height:16px}
+.eq i{width:3px;background:var(--acc-ink);border-radius:2px;animation:eq 1s infinite ease-in-out}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:15px}}
+.playing li button.on .num{display:none}.playing li button.on .eq{display:flex}
+.note{color:var(--soft);font-size:14px;margin:28px 6px 0;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<h1>Delivery music</h1>
-<div class="player">
- <div class="screen" id="screen"><div id="yt"></div></div>
- <div class="title" id="ttl">Tap play to start</div>
- <div class="he" id="tthe" dir="rtl" lang="he"></div>
- <div class="meta" id="meta"></div>
- <div class="ctrl">
-  <button id="prev" aria-label="Previous song">Back</button>
-  <button id="pp">Play</button>
-  <button id="next" aria-label="Next song">Next</button>
-  <button id="rep" aria-pressed="true" aria-label="Repeat this part">Repeat</button>
+<header>
+ <div><h1>Delivery music</h1><div class="sub">Calm niggunim for a calm birth</div></div>
+ <button class="theme" id="theme" aria-label="Switch day or night colors"></button>
+</header>
+<section class="np" id="np" aria-label="Now playing">
+ <div class="screen"><div id="yt"></div></div>
+ <div class="info">
+  <div class="txt">
+   <div class="title" id="ttl">Tap play to begin</div>
+   <div class="he" id="tthe" dir="rtl" lang="he"></div>
+   <span class="chip" id="meta"></span>
+  </div>
+  <button class="hide" id="mini" aria-label="Hide or show the video"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
  </div>
+ <div class="ctrl">
+  <button id="shuf" aria-pressed="false" aria-label="Shuffle"><svg viewBox="0 0 24 24"><path d="M16 4h4v4M4 20l16-16M20 16v4h-4M15 15l5 5M4 4l5 5"/></svg></button>
+  <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M18 18L9 12l9-6zM6 6v12"/></svg></button>
+  <button id="pp" aria-label="Play"></button>
+  <button id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M6 6l9 6-9 6zM18 6v12"/></svg></button>
+  <button id="rep" aria-pressed="true" aria-label="Repeat this part"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/></svg></button>
+ </div>
+ <div class="awake" id="awake"></div>
+</section>
+<h2>Choose what fits the moment</h2>
+<div class="parts" id="parts" role="tablist"></div>
+<div class="lhead">
+ <div><h3 id="lname"></h3><p id="lwhen"></p></div>
+ <button class="playall" id="playall">Play all</button>
 </div>
-<div class="tabs" id="tabs" role="tablist"></div>
 <ol id="list"></ol>
-<p class="note">Songs stream over the internet, so keep the phone on Wi-Fi and the screen on: most phones pause a playing video when the screen locks. Every song plays from YouTube inside this page.</p>
+<p class="note">Everything streams from YouTube inside this page, so it needs internet. While music plays, this page keeps the screen awake where the phone allows it.</p>
 </main>
 <script>
 {
-const Y='yt',A='am',X='none';
-const am=p=>'https://embed.music.apple.com/us/album/'+p;
-const parts=[
-{name:'1. Settling in',when:'Early labor',songs:[
-['The Light Will Appear','האור יופיע',Y,'nZ9vDL2x4VM'],
-['Anticipation','מחכה',Y,'eEA-mVj9o70'],
-['The Blossoming of the Trees','פריחת האילנות',Y,'_AaX3ugqers'],
-['A Part of Me','חלק ממני',Y,'dKVZ9w6MHOU'],
-['A Good Eye','עין טובה',Y,'cjdfjTaF9D4'],
-['Katonti, Yonatan Razel','קטונתי',Y,'TzTV7CBuJiU'],
-['BiYerushalayim, Ari Goldwag','בירושלים',Y,'AY_2riUV4OU'],
-['Lord of the Sea','שרו של ים',Y,'cB4tvSWyeMg'],
-['Do Not Forget Me','אל תשכח אותי',Y,'VG5nWU8SBQQ'],
-['Listening to the Heart','להקשיב ללב',Y,'9WlTYZbjUUc']]},
-{name:'2. Slow and deep',when:'Active labor',songs:[
-['In the Shadow of Your Wings','בצל כנפיך',Y,'o5OM7c86eyY'],
-['Yearning','געגועים',Y,'Klkr9ohQvGY'],
-['Alone on the Path','לבד בדרך',Y,'sY7-HPbMY98'],
-['Do Not Forsake Me, O Lord','אל תעזבני השם',Y,'gFSMS1oELfw'],
-['The Lone Shepherd','הרועה הבודד',Y,'c2cji72reSw'],
-['Kavei El Hashem','קווה אל השם',Y,'PvwUdurVkzo'],
-['Niggun Neshama, Shlomo Carlebach','ניגון נשמה',Y,'RwqFNDxoqzI'],
-['White as Snow','כשלג ילבינו',Y,'h8v3IAEUv3U'],
-['Have Mercy On Me','רחם עלי',Y,'pj3vysALXp8'],
-['Draw Me Near','משכני אחריך',Y,'CA0pu88dESw'],
-['Love of Peace','לאהוב שלום',Y,'W1ScMx5EZEs'],
-['Shir LaMaalot, Yosef Karduner','שיר למעלות',Y,'mAtlSi8WhKY'],
-['B\'Derech El HaOr','בדרך אל האור',Y,'7cfFIQfH8TU'],
-['Source of Wisdom','מקור חכמה',Y,'ho5E_-lnMjE'],
-['Niggun HaLev, a medley','ניגון הלב',Y,'izRHGcXrBeQ'],
-['Niggunei Dveikus, a long collection','ניגוני דביקות',Y,'QeY5hzxW-vo']]},
-{name:'3. Strength',when:'Transition and pushing',songs:[
-['From Distress to Deliverance','לצאת מהמיצר',Y,'R1dZPlF1scY'],
-['Amid the Hardships','מתוך הקושי',Y,'dOM2Vxgz09Q'],
-['Ta\'amin V\'Tenatzeiach','תאמין ותנצח',Y,'vBl3NOZVBNQ'],
-['Reach Out Your Hand','הושט יד',Y,'_0KjIIC7bbk'],
-['I Am With You','אני איתך',Y,'N8Wn0J4nPeA'],
-['Adir V\'Ayom, the Yanuka playing','אדיר ואיום',Y,'E7DQ-l1qfCU'],
-['The Truth Will Rise','שהאמת תתגלה',Y,'298I3r6_2co'],
-['The Heavens Declare','השמיים מספרים',Y,'k8Z19DeVy9M']]},
-{name:'4. Thanks and joy',when:'After the baby comes',songs:[
-['Harping His Praise','הללוהו בנבל',Y,'TH0eolcP-M0'],
-['With a Ten-Stringed Harp','בנבל עשור',Y,'TfWVPsMzvsc'],
-['A Gift From the Wilderness','ממדבר מתנה',Y,'zfTGme6gcBk'],
-['The Time of Our Redemption','זמן חרותנו',Y,'ex54hX6JS-Q'],
-['Tzva HaShamayim','צבא השמים',Y,'P5n-udqwB08'],
-['The King Will Return','המלך ישוב',Y,'cMVlbpbWLhE'],
-['Breslov Medley','מחרוזת ניגוני רבי נחמן',Y,'H99JteY5r0Y'],
-['Alone on the Path, live in Paris','לבד בדרך בפריז',Y,'XfeCFWlP2L0']]},
-{name:'5. Calm music',when:'Anytime you need quiet',songs:[
-['9 Hours of Calm Jewish Instrumentals','ניגוני חב"ד שקטים',Y,'aL-L6hQAXcY'],
-['Nigun Meditation, wordless melodies','ניגוני מדיטציה',Y,'fvxW-Bu1G84'],
-['Nigun of Mercy','ניגון רחמים',Y,'DeBZDYnUgWQ'],
-['Jewish Instrumental Music for Deep Sleep','מוזיקה יהודית שקטה',Y,'c-OLJM4ZnHg'],
-['1 Hour of Mellow Jewish Music','מוזיקה יהודית רגועה',Y,'W2WJMqQTTwk'],
-['3 Hours of Calming Birth and Pregnancy Music','מוזיקה ללידה',Y,'S-eh1uEAeDs'],
-['Hypnobirthing Music for Labour','מוזיקה ללידה',Y,'PHT8bHBjK8Q'],
-['Calm Music, light and soothing, 3 hours','מוזיקה רגועה',Y,'PeQSCzrByo4'],
-['Gentle Piano for Deep Rest, 3 hours','פסנתר רך',Y,'AuLlTLMNyNg'],
-['Soothing Piano Music for Relaxation','פסנתר רך',Y,'Ewe7xKwOTxo']]},
-{name:'6. Meditation and imagery',when:'Breathing through contractions',songs:[
-['Calm Early Labor Meditation','מדיטציה ללידה',Y,'RCmUaKolBIM'],
-['Riding the Waves, a labor visualization','דמיון מודרך ללידה',Y,'699qUdOUZxY'],
-['Birth Waves Meditation','מדיטציה ללידה',Y,'1Egp6eOehhU'],
-['Guided Meditation for a Peaceful Labor and Birth','מדיטציה ללידה',Y,'xj-FNr9Mzn0'],
-['Guided Relaxation for Labor','הרפיה ללידה',Y,'EEh5s2YrmrY'],
-['Hypnobirthing Guided Meditation','היפנובירתינג',Y,'tEEUdcu40cs'],
-['Hypnobirthing Birth Meditation with Affirmations','היפנובירתינג',Y,'MFfNaIcQyq8'],
-['Gentle Birth Affirmations','משפטים מחזקים',Y,'mYUBCwns4Tk'],
-['Hypnobirthing Affirmations for Labor and Birth','משפטים מחזקים',Y,'jJmG-PVY50w'],
-['Relaxation for an easy birth, guided imagery','הרפיה ללידה קלה ומעצימה',Y,'IuqhYxJ_s14'],
-['Guided imagery for birth','דמיון מודרך ללידה',Y,'XjL-GvUx_8I'],
-['Naomi Fine, guided imagery for labor','נעמי פיין - דמיון מודרך ללידה',Y,'-Th4TM2mwFQ'],
-['Meditation to prepare for birth','מדיטציית הכנה ללידה',Y,'ATqr_Pa-4-g'],
-['Guided imagery before the birth','דמיון מודרך ומדיטציה לקראת הלידה',Y,'ke2gX8XVZrQ'],
-['Guided imagery in pregnancy','דמיון מודרך לנשים בהריון',Y,'aLmibdpWHN8'],
-['A Jewish relaxation meditation, in English','מדיטציה יהודית להרפיה',Y,'KKfSBCh4kfQ']]},
-{name:'7. Nature sounds',when:'Just waves, no music',songs:[
-['Ocean Waves, 3 hours, no music','גלי ים',Y,'IT1b2EGpYXA'],
-['Real Ocean Waves at Sunrise, 3 hours','גלי ים בזריחה',Y,'Fn4XL4uP5DQ'],
-['Calming Ocean Waves, 3 hours','גלי ים',Y,'2_dXyp6ueGE']]}
-];
+const parts=[{"name": "Settling in","when": "Early labor","icon": "sunrise","songs": [["The Light Will Appear","האור יופיע","nZ9vDL2x4VM"],["Anticipation","מחכה","eEA-mVj9o70"],["The Blossoming of the Trees","פריחת האילנות","_AaX3ugqers"],["A Part of Me","חלק ממני","dKVZ9w6MHOU"],["A Good Eye","עין טובה","cjdfjTaF9D4"],["Katonti, Yonatan Razel","קטונתי","TzTV7CBuJiU"],["BiYerushalayim, Ari Goldwag","בירושלים","AY_2riUV4OU"],["Lord of the Sea","שרו של ים","cB4tvSWyeMg"],["Do Not Forget Me","אל תשכח אותי","VG5nWU8SBQQ"],["Listening to the Heart","להקשיב ללב","9WlTYZbjUUc"]]},
+{"name": "Slow and deep","when": "Active labor","icon": "wave","songs": [["In the Shadow of Your Wings","בצל כנפיך","o5OM7c86eyY"],["Yearning","געגועים","Klkr9ohQvGY"],["Alone on the Path","לבד בדרך","sY7-HPbMY98"],["Do Not Forsake Me, O Lord","אל תעזבני השם","gFSMS1oELfw"],["The Lone Shepherd","הרועה הבודד","c2cji72reSw"],["Kavei El Hashem","קווה אל השם","PvwUdurVkzo"],["Niggun Neshama, Shlomo Carlebach","ניגון נשמה","RwqFNDxoqzI"],["White as Snow","כשלג ילבינו","h8v3IAEUv3U"],["Have Mercy On Me","רחם עלי","pj3vysALXp8"],["Draw Me Near","משכני אחריך","CA0pu88dESw"],["Love of Peace","לאהוב שלום","W1ScMx5EZEs"],["Shir LaMaalot, Yosef Karduner","שיר למעלות","mAtlSi8WhKY"],["B'Derech El HaOr","בדרך אל האור","7cfFIQfH8TU"],["Source of Wisdom","מקור חכמה","ho5E_-lnMjE"],["Niggun HaLev, a medley","ניגון הלב","izRHGcXrBeQ"],["Niggunei Dveikus, a long collection","ניגוני דביקות","QeY5hzxW-vo"]]},
+{"name": "Strength","when": "Transition and pushing","icon": "mountain","songs": [["From Distress to Deliverance","לצאת מהמיצר","R1dZPlF1scY"],["Amid the Hardships","מתוך הקושי","dOM2Vxgz09Q"],["Ta'amin V'Tenatzeiach","תאמין ותנצח","vBl3NOZVBNQ"],["Reach Out Your Hand","הושט יד","_0KjIIC7bbk"],["I Am With You","אני איתך","N8Wn0J4nPeA"],["Adir V'Ayom, the Yanuka playing","אדיר ואיום","E7DQ-l1qfCU"],["The Truth Will Rise","שהאמת תתגלה","298I3r6_2co"],["The Heavens Declare","השמיים מספרים","k8Z19DeVy9M"]]},
+{"name": "Thanks and joy","when": "After the baby comes","icon": "heart","songs": [["Harping His Praise","הללוהו בנבל","TH0eolcP-M0"],["With a Ten-Stringed Harp","בנבל עשור","TfWVPsMzvsc"],["A Gift From the Wilderness","ממדבר מתנה","zfTGme6gcBk"],["The Time of Our Redemption","זמן חרותנו","ex54hX6JS-Q"],["Tzva HaShamayim","צבא השמים","P5n-udqwB08"],["The King Will Return","המלך ישוב","cMVlbpbWLhE"],["Breslov Medley","מחרוזת ניגוני רבי נחמן","H99JteY5r0Y"],["Alone on the Path, live in Paris","לבד בדרך בפריז","XfeCFWlP2L0"]]},
+{"name": "More from the Yanuka","when": "Extra niggunim and long collections","icon": "star","songs": [["Lir'ot Et HaTov, arranged by Udi Damari","לראות את הטוב","BCQe2ojoBNg"],["Chazak V'Ematz, arranged by Udi Damari","חזק ואמץ","H2JmRpUbHkk"],["The Angels' Niggun of Reb Levi Yitzchak","ניגון המלאכים","IxUygsr9AVQ"],["Niggun Hitbonenut","ניגון התבוננות","O73X2Z8MuCA"],["Niggun of Hope and Yearning","ניגון תקווה וגעגועים","GL4SKPUmS9M"],["Melody of Contemplation","ניגון התבוננות","gk2emzDXdpU"],["The Yanuka playing by the walls of Jerusalem","הינוקא מנגן מול חומות ירושלים","wCE_7cp6VtE"],["Songs of Hope and Yearning, a long collection","שירי תקווה וגעגועים","vkUoV-uw4lw"],["Songs to Cleave to Hashem, a long collection","שירי דביקות","7O83C4OzTjY"],["Niggunei HaYanuka for Salvation, a long collection","ניגוני הינוקא לסגולות וישועות","ek0gPHbqX3M"]]},
+{"name": "More calm niggunim","when": "Soft singing and slow melodies","icon": "leaf","songs": [["20 Minutes of Calm, Rav Shlomo Katz","שלמה כ״ץ","zZWxXvKVyfc"],["Niggun Nevo, Rav Shlomo Katz","ניגון נבו","vkQiYIVABMY"],["Niggun of the Birds, Shlomo Katz","ניגון הציפורים","5d8tHhrDNZ4"],["The Rebbe's Niggun, Rav Shlomo Katz","ניגון הרבי","wJ2AC3sL7Po"],["Kedushas Levi's Niggun, Shlomo and Eitan Katz","ניגון קדושת לוי","wa4JJ8ccf5Y"],["Yedid Nefesh","ידיד נפש","EzKEkYWK6cQ"],["Niggun Lecha Dodi, Yosef Karduner live","ניגון לכה דודי","wJKXnPkVy6c"],["Lo L'hitya'esh, Yosef Karduner","לא להתייאש","4Z1nuvNAiPo"],["Ki Lo Chalu, Yosef Karduner live","כי לא כלו","iRRqkixzPK8"],["The Krakow Niggun, Shlomo Carlebach","ניגון קראקוב","uPbNv4g-kRM"],["Rizhiner Niggun","ניגון רוז׳ין","4jxMbRl9c6o"],["Calm Chabad Niggunim for Rest","ניגוני חב״ד שקטים","PKlQiJqImcY"],["5 Hours of Soothing Jewish Instrumentals","ניגוני חב״ד שקטים ברצף","Yv911Bq3_Og"]]},
+{"name": "Calm music","when": "Anytime you need quiet","icon": "note","songs": [["9 Hours of Calm Jewish Instrumentals","ניגוני חב\"ד שקטים","aL-L6hQAXcY"],["Nigun Meditation, wordless melodies","ניגוני מדיטציה","fvxW-Bu1G84"],["Nigun of Mercy","ניגון רחמים","DeBZDYnUgWQ"],["Jewish Instrumental Music for Deep Sleep","מוזיקה יהודית שקטה","c-OLJM4ZnHg"],["1 Hour of Mellow Jewish Music","מוזיקה יהודית רגועה","W2WJMqQTTwk"],["3 Hours of Calming Birth and Pregnancy Music","מוזיקה ללידה","S-eh1uEAeDs"],["Hypnobirthing Music for Labour","מוזיקה ללידה","PHT8bHBjK8Q"],["Calm Music, light and soothing, 3 hours","מוזיקה רגועה","PeQSCzrByo4"],["Gentle Piano for Deep Rest, 3 hours","פסנתר רך","AuLlTLMNyNg"],["Soothing Piano Music for Relaxation","פסנתר רך","Ewe7xKwOTxo"]]},
+{"name": "Meditation and imagery","when": "Breathing through contractions","icon": "breath","songs": [["Calm Early Labor Meditation","מדיטציה ללידה","RCmUaKolBIM"],["Riding the Waves, a labor visualization","דמיון מודרך ללידה","699qUdOUZxY"],["Birth Waves Meditation","מדיטציה ללידה","1Egp6eOehhU"],["Guided Meditation for a Peaceful Labor and Birth","מדיטציה ללידה","xj-FNr9Mzn0"],["Guided Relaxation for Labor","הרפיה ללידה","EEh5s2YrmrY"],["Hypnobirthing Guided Meditation","היפנובירתינג","tEEUdcu40cs"],["Hypnobirthing Birth Meditation with Affirmations","היפנובירתינג","MFfNaIcQyq8"],["Gentle Birth Affirmations","משפטים מחזקים","mYUBCwns4Tk"],["Hypnobirthing Affirmations for Labor and Birth","משפטים מחזקים","jJmG-PVY50w"],["Relaxation for an easy birth, guided imagery","הרפיה ללידה קלה ומעצימה","IuqhYxJ_s14"],["Guided imagery for birth","דמיון מודרך ללידה","XjL-GvUx_8I"],["Naomi Fine, guided imagery for labor","נעמי פיין - דמיון מודרך ללידה","-Th4TM2mwFQ"],["Meditation to prepare for birth","מדיטציית הכנה ללידה","ATqr_Pa-4-g"],["Guided imagery before the birth","דמיון מודרך ומדיטציה לקראת הלידה","ke2gX8XVZrQ"],["Guided imagery in pregnancy","דמיון מודרך לנשים בהריון","aLmibdpWHN8"],["A Jewish relaxation meditation, in English","מדיטציה יהודית להרפיה","KKfSBCh4kfQ"]]},
+{"name": "Nature sounds","when": "Just waves, no music","icon": "shell","songs": [["Ocean Waves, 3 hours, no music","גלי ים","IT1b2EGpYXA"],["Real Ocean Waves at Sunrise, 3 hours","גלי ים בזריחה","Fn4XL4uP5DQ"],["Calming Ocean Waves, 3 hours","גלי ים","2_dXyp6ueGE"]]}];
+const ICON={
+ sunrise:'<path d="M3 18h18M6 18a6 6 0 0112 0M12 4v3M4.9 8.9l2 2M19.1 8.9l-2 2"/>',
+ wave:'<path d="M2 12c2.5-3 4.5-3 7 0s4.5 3 7 0 4.5-3 6 0M2 17c2.5-3 4.5-3 7 0s4.5 3 7 0 4.5-3 6 0"/>',
+ mountain:'<path d="M3 20l6-10 4 6 3-4 5 8z"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',
+ star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+ leaf:'<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l8-8"/>',
+ note:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+ breath:'<path d="M3 8h11a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h7"/>',
+ shell:'<path d="M3 15c3-1 6-1 9 0s6 1 9 0M5 19c2.5-.8 4.5-.8 7 0s4.5.8 7 0M12 3a6 6 0 016 6"/>'};
+const svg=(p,f)=>`<svg viewBox="0 0 24 24"${f?' style="fill:currentColor;stroke:none"':''}>${p}</svg>`;
+const PLAY='<path d="M8 5v14l11-7z"/>',PAUSE='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
+const SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',MOON='<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let st={p:0,i:0};try{st=JSON.parse(localStorage.getItem('dm-pos3'))||st}catch(e){}
-let view=st.p,yt=null,ready=false,playing=false,repeat=true,bad=new Set();
-const save=()=>{try{localStorage.setItem('dm-pos3',JSON.stringify(st))}catch(e){}};
-const ok=(p,i)=>{const s=parts[p].songs[i];return s[2]!==X&&!bad.has(s[3])};
-function tabs(){$('tabs').innerHTML=parts.map((p,k)=>`<button role="tab" aria-selected="${k===view}" data-k="${k}">${esc(p.name)}</button>`).join('')}
-function list(){$('list').innerHTML=parts[view].songs.map((s,i)=>`<li><button data-i="${i}" class="${view===st.p&&i===st.i?'on':''}" ${ok(view,i)?'':'disabled'}><span class="n">${i+1}</span><span class="t"><span>${esc(s[0])}</span><span class="he" dir="rtl" lang="he">${esc(s[1])}</span></span><span class="src">${s[2]===Y?'':s[2]===A?'Apple Music':'Not found yet'}</span></button></li>`).join('')}
-function show(){const s=parts[st.p].songs[st.i];$('ttl').textContent=s[0];$('tthe').textContent=s[1];$('meta').textContent=parts[st.p].name+' · song '+(st.i+1)+' of '+parts[st.p].songs.length}
-function load(auto){
- const s=parts[st.p].songs[st.i];save();show();list();
- const sc=$('screen');
- if(s[2]===A){if(yt&&ready)yt.stopVideo();sc.className='screen apple';sc.querySelectorAll('iframe.am').forEach(f=>f.remove());$('yt').style.display='none';
-  const f=document.createElement('iframe');f.className='am';f.allow='autoplay *; encrypted-media *';f.src=s[3];sc.appendChild(f);playing=false;$('pp').textContent='Play';return}
- sc.className='screen';sc.querySelectorAll('iframe.am').forEach(f=>f.remove());$('yt').style.display='';
- if(!ready)return;
- if(auto){yt.loadVideoById(s[3]);playing=true;$('pp').textContent='Pause'}else{yt.cueVideoById(s[3])}
+const KEY='dm-pos4';
+let st={p:0,i:0};try{st=JSON.parse(localStorage.getItem(KEY))||st}catch(e){}
+if(!parts[st.p]||!parts[st.p].songs[st.i])st={p:0,i:0};
+let view=st.p,yt=null,ready=false,playing=false,repeat=true,shuffle=false,bad=new Set(),lock=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+// theme
+let theme;try{theme=localStorage.getItem('dm-theme')}catch(e){}
+if(!theme)theme=matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';
+function setTheme(t){theme=t;document.documentElement.dataset.theme=t;$('theme').innerHTML=svg(t==='night'?SUN:MOON);
+ document.querySelector('meta[name=theme-color]').content=t==='night'?'#211915':'#f6ece1';try{localStorage.setItem('dm-theme',t)}catch(e){}}
+setTheme(theme);$('theme').onclick=()=>setTheme(theme==='night'?'day':'night');
+// wake lock
+async function wake(on){
+ if(!('wakeLock' in navigator)){$('awake').textContent='';return}
+ try{if(on&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null});$('awake').textContent='Screen stays on while music plays'}
+  if(!on&&lock){await lock.release();lock=null;$('awake').textContent=''}}catch(e){}
 }
-function step(d,auto){
- const n=parts[st.p].songs.length;let i=st.i;
- for(let k=0;k<n;k++){i+=d;if(i>=n){if(!repeat)return;i=0}if(i<0)i=n-1;if(ok(st.p,i)){st.i=i;load(auto);return}}
-}
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=+b.dataset.k;tabs();list()};
-$('list').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b||b.disabled)return;st={p:view,i:+b.dataset.i};load(true)};
-$('next').onclick=()=>step(1,true);
-$('prev').onclick=()=>step(-1,true);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&playing)wake(true)});
+function setPlaying(v){playing=v;$('pp').innerHTML=svg(v?PAUSE:PLAY,1);$('pp').setAttribute('aria-label',v?'Pause':'Play');document.body.classList.toggle('playing',v);wake(v)}
+function partsUI(){$('parts').innerHTML=parts.map((p,k)=>`<button class="part" role="tab" aria-selected="${k===view}" data-k="${k}"><span class="ic">${svg(ICON[p.icon]||ICON.note)}</span><b>${esc(p.name)}</b><small>${esc(p.when)}</small><span class="cnt">${p.songs.length} tracks</span></button>`).join('')}
+function list(){const p=parts[view];$('lname').textContent=p.name;$('lwhen').textContent=p.when;
+ $('list').innerHTML=p.songs.map((s,i)=>`<li><button data-i="${i}" class="${view===st.p&&i===st.i?'on':''}${bad.has(s[2])?' bad':''}"><span class="n"><span class="num">${i+1}</span><span class="eq"><i></i><i></i><i></i></span></span><span class="t"><span class="e">${esc(s[0])}</span><span class="he" dir="rtl" lang="he">${esc(s[1])}</span></span></button></li>`).join('')}
+function show(){const s=parts[st.p].songs[st.i];$('ttl').textContent=s[0];$('tthe').textContent=s[1];$('meta').textContent=parts[st.p].name+' · '+(st.i+1)+' of '+parts[st.p].songs.length}
+function load(auto){const s=parts[st.p].songs[st.i];save();show();list();if(!ready)return;
+ if(auto){yt.loadVideoById(s[2]);setPlaying(true)}else yt.cueVideoById(s[2])}
+function step(d){const n=parts[st.p].songs.length;
+ if(shuffle&&n>1){let tries=0,i;do{i=Math.floor(Math.random()*n);tries++}while((i===st.i||bad.has(parts[st.p].songs[i][2]))&&tries<50);st.i=i;load(true);return}
+ let i=st.i;for(let k=0;k<n;k++){i+=d;if(i>=n){if(!repeat){setPlaying(false);return}i=0}if(i<0)i=n-1;if(!bad.has(parts[st.p].songs[i][2])){st.i=i;load(true);return}}}
+$('parts').onclick=e=>{const b=e.target.closest('.part');if(!b)return;view=+b.dataset.k;partsUI();list()};
+$('list').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;st={p:view,i:+b.dataset.i};load(true)};
+$('playall').onclick=()=>{st={p:view,i:0};if(bad.has(parts[view].songs[0][2])){step(1)}else load(true)};
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
 $('rep').onclick=()=>{repeat=!repeat;$('rep').setAttribute('aria-pressed',repeat)};
-$('pp').onclick=()=>{const s=parts[st.p].songs[st.i];if(s[2]!==Y||!ready)return;
- if(playing){yt.pauseVideo()}else{yt.playVideo()}};
+$('shuf').onclick=()=>{shuffle=!shuffle;$('shuf').setAttribute('aria-pressed',shuffle)};
+$('mini').onclick=()=>{const m=$('np').classList.toggle('mini');$('mini').style.transform=m?'rotate(180deg)':''};
+$('pp').onclick=()=>{if(!ready)return;if(playing)yt.pauseVideo();else{if(yt.getPlayerState&&yt.getPlayerState()===5)yt.playVideo();else yt.playVideo()}};
 window.onYouTubeIframeAPIReady=()=>{
  yt=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',playerVars:{playsinline:1,rel:0,modestbranding:1},
   events:{onReady:()=>{ready=true;load(false)},
-   onStateChange:e=>{if(e.data===1){playing=true;$('pp').textContent='Pause'}else if(e.data===2){playing=false;$('pp').textContent='Play'}else if(e.data===0){playing=false;step(1,true)}},
-   onError:()=>{bad.add(parts[st.p].songs[st.i][3]);step(1,true)}}});
+   onStateChange:e=>{if(e.data===1)setPlaying(true);else if(e.data===2)setPlaying(false);else if(e.data===0){step(1)}},
+   onError:()=>{bad.add(parts[st.p].songs[st.i][2]);list();step(1)}}});
 };
-if(!ok(st.p,st.i))st={p:0,i:0};
-tabs();list();show();
+setPlaying(false);partsUI();list();show();
+setTimeout(()=>{const b=document.querySelector('.part[aria-selected=true]');if(b)b.scrollIntoView({inline:'center',block:'nearest'})},50);
 const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.body.appendChild(tag);
 }
 </script>
