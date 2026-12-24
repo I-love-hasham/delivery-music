@@ -1,13 +1,13 @@
 {
  "name": "Delivery Music",
  "short_name": "Delivery Music",
- "description": "Calm niggunim for a calm birth",
+ "description": "Calm music, breathing and gentle sounds for labor and birth",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#f6ece1",
- "theme_color": "#c9775a",
+ "background_color": "#fbe9e1",
+ "theme_color": "#c97b67",
  "icons": [
   {
    "src": "icon-192.png",
