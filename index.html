@@ -127,6 +127,18 @@ li button.on .n{background:linear-gradient(145deg,var(--accA),var(--accB));color
 .art small{font-size:13px;color:var(--soft);font-weight:700;letter-spacing:.03em}
 .part .off{display:inline-block;margin-left:6px;color:var(--soft);font-weight:700}
 @media (prefers-reduced-motion:reduce){.playing .art .o{animation:none}}
+.mo{display:flex;align-items:center;gap:10px}
+.mo .sw{width:42px;height:24px;border-radius:999px;background:var(--hi);position:relative;transition:background .3s;flex:none}
+.mo .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .3s}
+.mo[aria-pressed=true] .sw{background:linear-gradient(135deg,var(--accA),var(--accB))}
+.mo[aria-pressed=true] .sw::after{transform:translateX(18px)}
+.modes{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--glass2);border:1px solid var(--edge);margin:14px auto 0;max-width:420px}
+.modes button{flex:1;border:0;border-radius:999px;padding:10px 6px;font:800 13.5px Nunito,sans-serif;color:var(--soft);background:transparent;cursor:pointer;line-height:1.15}
+.modes button small{display:block;font-weight:600;font-size:11.5px;opacity:.85}
+.modes button[aria-pressed=true]{background:linear-gradient(135deg,var(--accA),var(--accB));color:#fff}
+.m-save .screen:not(.gen) .art{display:flex}
+.m-save .screen:not(.gen) iframe{position:absolute;right:10px;bottom:10px;width:200px;height:113px;z-index:2;border-radius:12px;opacity:.55;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
+@media(max-width:420px){.m-save .screen:not(.gen) .art{justify-content:flex-start;padding-top:18px}}
 </style>
 </head>
 <body>
@@ -138,7 +150,7 @@ li button.on .n{background:linear-gradient(145deg,var(--accA),var(--accB));color
 </header>
 <button class="kind glass" id="kind" aria-label="Show another kind thought"><span class="q" id="quote"></span><span class="dot"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></span></button>
 <section class="np glass" id="np" aria-label="Now playing">
- <div class="screen" id="screen"><div id="yt"></div><div class="art" aria-hidden="true"><div class="o"></div><small>Made right here · no internet needed</small></div></div>
+ <div class="screen" id="screen"><div id="yt"></div><div class="art" aria-hidden="true"><div class="o"></div><small id="artnote">Made right here · no internet needed</small></div></div>
  <div class="info">
   <div class="txt"><div class="title" id="ttl">Tap play to begin</div><span class="chip" id="meta"></span></div>
   <button class="hide" id="mini" aria-label="Hide or show the video"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
@@ -151,7 +163,9 @@ li button.on .n{background:linear-gradient(145deg,var(--accA),var(--accB));color
   <button id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M6 6l9 6-9 6zM18 6v12"/></svg></button>
   <button class="sm" id="rep" aria-pressed="true" aria-label="Repeat this part"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/></svg></button>
  </div>
+ <div class="modes" role="group" aria-label="How much data to use"><button data-m="audio">Audio only<small>no YouTube</small></button><button data-m="save">Save data<small>lowest quality</small></button><button data-m="normal">Normal<small>full video</small></button></div>
  <div class="subrow"><button class="pill" id="breatheBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>Breathe with me</button></div>
+ <div class="awake" id="monote"></div>
  <div class="awake" id="awake"></div>
 </section>
 <h2>What do you need now?</h2>
@@ -163,7 +177,7 @@ li button.on .n{background:linear-gradient(145deg,var(--accA),var(--accB));color
 </div>
 <ol id="list"></ol>
 <p class="note" id="howinstall"></p>
-<p class="note">Most tracks stream from YouTube inside this app and need internet. The Calm without YouTube tab is made right here and works with no internet at all. While music plays, the screen stays awake where the phone allows it.</p>
+<p class="note">Most tracks stream from YouTube inside this app and need internet. Pick Audio only to use no YouTube at all, or Save data to play every song at the lowest quality. The Calm without YouTube tab is made right here and works with no internet at all. While music plays, the screen stays awake where the phone allows it.</p>
 </main>
 <div class="mini-bar glass" id="minibar" aria-hidden="true">
  <div class="mt" id="mt">Tap play to begin</div>
@@ -297,7 +311,7 @@ async function wake(on){
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&playing)wake(true)});
 function setPlaying(v){playing=v;const ic=svg(v?PAUSE:PLAY,1);$('pp').innerHTML=ic;$('mpp').innerHTML=ic;
  $('pp').setAttribute('aria-label',v?'Pause':'Play');$('mpp').setAttribute('aria-label',v?'Pause':'Play');document.body.classList.toggle('playing',v);wake(v)}
-function partsUI(){$('parts').innerHTML=parts.map((p,k)=>{const c=TILE[k%TILE.length];return `<button class="part glass" role="tab" aria-selected="${k===view}" data-k="${k}"><span class="ic" style="background:linear-gradient(145deg,${c[0]},${c[1]})">${svg(ICON[p.icon]||ICON.note)}</span><b>${esc(p.name)}</b><small>${esc(p.when)}</small><span class="cnt">${p.songs.length} TRACKS${p.icon==='moon'?' · OFFLINE':''}</span></button>`}).join('')}
+function partsUI(){$('parts').innerHTML=parts.map((p,k)=>{if(!allowed(k))return '';const c=TILE[k%TILE.length];return `<button class="part glass" role="tab" aria-selected="${k===view}" data-k="${k}"><span class="ic" style="background:linear-gradient(145deg,${c[0]},${c[1]})">${svg(ICON[p.icon]||ICON.note)}</span><b>${esc(p.name)}</b><small>${esc(p.when)}</small><span class="cnt">${p.songs.length} TRACKS${p.icon==='moon'?' · OFFLINE':''}</span></button>`}).join('')}
 function list(){const p=parts[view];$('lname').textContent=p.name;$('lwhen').textContent=p.when;
  $('list').innerHTML=p.songs.map((s,i)=>`<li><button data-i="${i}" class="${view===st.p&&i===st.i?'on':''}${bad.has(s[2])?' bad':''}"><span class="n"><span class="num">${i+1}</span><span class="eq"><i></i><i></i><i></i></span></span><span class="t">${esc(s[0])}</span></button></li>`).join('')}
 function show(){const s=parts[st.p].songs[st.i];$('ttl').textContent=s[0];$('mt').textContent=s[0];$('meta').textContent=parts[st.p].name+' · '+(st.i+1)+' of '+parts[st.p].songs.length}
@@ -305,7 +319,7 @@ const isGen=s=>s[2].startsWith('gen:');
 function genMedia(s){if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:s[0],artist:'Delivery Music',album:parts[st.p].name});
  navigator.mediaSession.setActionHandler('play',()=>{Gen.resume();setPlaying(true)});navigator.mediaSession.setActionHandler('pause',()=>{Gen.pause();setPlaying(false)});
  navigator.mediaSession.setActionHandler('nexttrack',()=>step(1));navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1))}catch(e){}}}
-function load(auto){const s=parts[st.p].songs[st.i];save();show();list();setBar(0,0);
+function load(auto){const s=parts[st.p].songs[st.i];save();show();list();setBar(0,0);artNote();
  if(isGen(s)){if(ready){try{yt.pauseVideo()}catch(e){}}$('screen').classList.add('gen');
   if(auto){Gen.play(s[2].slice(4));setPlaying(true);genMedia(s)}else{Gen.stop();setPlaying(false)}return}
  $('screen').classList.remove('gen');if(Gen.active())Gen.stop();
@@ -346,6 +360,24 @@ function breathe(on){$('breathe').classList.toggle('show',on);clearTimeout(bt);i
  orb.style.transitionDuration='0s';orb.style.transform='scale(.55)';bt=setTimeout(inhale,300)}
 $('breatheBtn').onclick=()=>breathe(true);$('bclose').onclick=()=>breathe(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')breathe(false)});
+// data modes: audio only (no YouTube at all), save data (tiny player, lowest quality), normal
+let mode='normal';try{mode=localStorage.getItem('dm-mode')||'normal'}catch(e){}
+if(!['audio','save','normal'].includes(mode))mode='normal';
+const allowed=k=>mode!=='audio'||parts[k].songs.every(isGen);
+let ytLoaded=false;
+function loadYT(){if(ytLoaded||mode==='audio')return;ytLoaded=true;const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.body.appendChild(tag)}
+const NOTE={audio:'Audio only: just the sounds that play with no video, so YouTube is not used at all.',save:'Save data: YouTube songs play in a tiny player at the lowest picture quality. YouTube can\'t switch the picture off completely, so some data is still used.',normal:''};
+function quality(){if(ready&&yt.setPlaybackQuality){try{yt.setPlaybackQuality(mode==='save'?'tiny':'default')}catch(e){}}}
+function setMode(m,first){mode=m;document.body.classList.remove('m-audio','m-save','m-normal');document.body.classList.add('m-'+m);
+ document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ $('monote').textContent=NOTE[m];try{localStorage.setItem('dm-mode',m)}catch(e){}
+ if(m==='audio'){if(ready){try{yt.stopVideo()}catch(e){}}
+  if(!allowed(st.p)){const k=parts.findIndex((p,i)=>allowed(i));const was=playing;st={p:k,i:0};view=k;if(!first)load(was)}
+  if(!allowed(view))view=st.p}
+ else{loadYT();quality()}
+ artNote();if(!first){partsUI();list();show()}}
+function artNote(){const s=parts[st.p].songs[st.i];$('artnote').textContent=isGen(s)?'Made right here · no internet needed':'Save data · lowest quality'}
+document.querySelector('.modes').onclick=e=>{const b=e.target.closest('button[data-m]');if(b)setMode(b.dataset.m)};
 // install as app
 let deferred=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(!standalone){$('howinstall').textContent=/iphone|ipad/i.test(navigator.userAgent)?'To keep it on your home screen: tap Share, then Add to Home Screen.':'To keep it on your home screen: tap Install at the top, or open the browser menu and choose Add to Home screen.'}
@@ -356,11 +388,11 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 window.onYouTubeIframeAPIReady=()=>{
  yt=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',playerVars:{playsinline:1,rel:0,modestbranding:1},
   events:{onReady:()=>{ready=true;if(!Gen.active())load(false)},
-   onStateChange:e=>{if(isGen(parts[st.p].songs[st.i]))return;if(e.data===1)setPlaying(true);else if(e.data===2)setPlaying(false);else if(e.data===0){step(1)}},
+   onStateChange:e=>{if(isGen(parts[st.p].songs[st.i]))return;if(e.data===1&&mode==='save')quality();if(e.data===1)setPlaying(true);else if(e.data===2)setPlaying(false);else if(e.data===0){step(1)}},
    onError:()=>{if(isGen(parts[st.p].songs[st.i]))return;bad.add(parts[st.p].songs[st.i][2]);list();step(1)}}});
 };
-setPlaying(false);partsUI();list();show();
-const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.body.appendChild(tag);
+setMode(mode,true);setPlaying(false);partsUI();list();show();artNote();
+loadYT();
 }
 </script>
 </body>
